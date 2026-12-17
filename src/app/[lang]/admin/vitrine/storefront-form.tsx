@@ -93,8 +93,8 @@ export function StorefrontForm({ initial, disabled }: { initial: State; disabled
 
   const accentOk = !s.theme.accent || isHex(s.theme.accent);
   const inkOk = !s.theme.ink || isHex(s.theme.ink);
-  const accent = isHex(s.theme.accent) ? s.theme.accent : "#7d1230";
-  const ink = isHex(s.theme.ink) ? s.theme.ink : "#2a0f1a";
+  const accent = isHex(s.theme.accent) ? s.theme.accent : "#4a2617";
+  const ink = isHex(s.theme.ink) ? s.theme.ink : "#2f1a12";
   const buttonContrast = contrast(accent, ink);
   const inkContrast = contrast(ink, "#ffffff");
 
@@ -241,12 +241,12 @@ export function StorefrontForm({ initial, disabled }: { initial: State; disabled
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
-                    value={isHex(s.theme[k]) ? s.theme[k] : k === "accent" ? "#7d1230" : "#2a0f1a"}
+                    value={isHex(s.theme[k]) ? s.theme[k] : k === "accent" ? "#4a2617" : "#2f1a12"}
                     onChange={(e) => setS((p) => ({ ...p, theme: { ...p.theme, [k]: e.target.value } }))}
                     className="size-9 shrink-0 cursor-pointer rounded-md border"
                     aria-label="Choisir la couleur"
                   />
-                  <Input value={s.theme[k]} onChange={(e) => setS((p) => ({ ...p, theme: { ...p.theme, [k]: e.target.value } }))} placeholder={k === "accent" ? "#7d1230" : "#2a0f1a"} dir="ltr" className="font-mono" aria-invalid={k === "accent" ? !accentOk : !inkOk} />
+                  <Input value={s.theme[k]} onChange={(e) => setS((p) => ({ ...p, theme: { ...p.theme, [k]: e.target.value } }))} placeholder={k === "accent" ? "#4a2617" : "#2f1a12"} dir="ltr" className="font-mono" aria-invalid={k === "accent" ? !accentOk : !inkOk} />
                   {s.theme[k] ? <Button type="button" variant="ghost" size="sm" onClick={() => setS((p) => ({ ...p, theme: { ...p.theme, [k]: "" } }))}>Défaut</Button> : null}
                 </div>
               </Field>
