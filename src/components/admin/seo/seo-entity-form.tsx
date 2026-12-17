@@ -144,7 +144,7 @@ export function SeoEntityForm({ kind, id, initial, imageKey, publicPath, isPubli
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit, () => toast.error("Veuillez corriger les champs en rouge."))} className="pb-24">
-      <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
           <Card>
             <CardHeader><CardTitle>Résultat Google</CardTitle><CardDescription>Titre et description tels qu&apos;ils peuvent apparaître dans Google.</CardDescription></CardHeader>

@@ -26,7 +26,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/[lang]
   return (
     <>
       <PageHeader title="Clients" description="Comptes clients et équipe, meilleurs clients invités." actions={<SearchInput placeholder="Nom, email, téléphone…" />} />
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div>
           <Card className="py-0">
             <Table>

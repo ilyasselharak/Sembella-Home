@@ -16,7 +16,7 @@ export default async function CheckoutLayout({ children }: LayoutProps<"/[lang]"
           <div className="flex items-center gap-4 text-sm">
             {settings.phone ? <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hidden items-center gap-1.5 hover:underline sm:flex" dir="ltr"><Phone className="size-4" aria-hidden />{settings.phone}</a> : null}
             <span className="hidden items-center gap-1.5 sm:flex"><Lock className="size-4" aria-hidden /> {t.checkout.secureOrder}</span>
-            <LanguageSwitch className="hover:underline" />
+            <LanguageSwitch className="py-2.5 hover:underline" />
           </div>
         </div>
       </header>

@@ -31,7 +31,7 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
       <ul className="divide-y">
         {lines.map((l) => (
           <li key={l.productId} className="flex gap-4 py-5">
@@ -48,7 +48,7 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
               <p className="text-sm text-muted-foreground">{fmt(t.cart.perUnit, { price: price(l.price) })}</p>
               <div className="mt-auto flex items-center justify-between">
                 <QuantityStepper size="sm" value={l.quantity} max={l.maxQuantity} onChange={(v) => setQuantity(l.productId, v)} />
-                <span className="font-semibold tabular-nums">{price(l.price * l.quantity)}</span>
+                <span className="font-semibold price whitespace-nowrap">{price(l.price * l.quantity)}</span>
               </div>
             </div>
           </li>
@@ -57,7 +57,7 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
       <aside className="h-fit space-y-5 rounded-md bg-pale p-6 lg:sticky lg:top-24">
         <FreeShippingProgress subtotal={quote?.subtotal ?? 0} threshold={freeShippingThreshold} />
         <dl className="space-y-2 border-t pt-4 text-sm">
-          <div className="flex justify-between"><dt className="text-muted-foreground">{t.cart.subtotal}</dt><dd className="tabular-nums">{quote ? price(quote.subtotal) : "…"}</dd></div>
+          <div className="flex justify-between"><dt className="text-muted-foreground">{t.cart.subtotal}</dt><dd className="price whitespace-nowrap">{quote ? price(quote.subtotal) : "…"}</dd></div>
           <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t.cart.shipping}</dt><dd className="text-end">{t.cart.shippingAtCheckout}</dd></div>
         </dl>
         <Button asChild className="h-12 w-full rounded-full text-base"><Link href="/commande">{t.cart.checkout}</Link></Button>

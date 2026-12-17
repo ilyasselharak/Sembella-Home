@@ -34,23 +34,25 @@ export default async function OrderDetailPage({ params }: PageProps<"/[lang]/adm
         <OrderActions orderId={order.id} allowed={ORDER_TRANSITIONS[order.status]} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
           <Card>
             <CardHeader><CardTitle>Articles</CardTitle></CardHeader>
             <CardContent>
               <ul className="divide-y">
                 {order.items.map((it) => (
-                  <li key={it.id} className="flex items-center gap-4 py-3">
+                  <li key={it.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 sm:flex-nowrap">
                     <span className="relative size-14 shrink-0 overflow-hidden rounded-lg border bg-white">
                       <StoreImage imageKey={it.imageKey} alt={it.name} fill sizes="56px" className="object-contain p-1" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      {it.product ? <Link href={`/admin/products/${it.productId}`} className="line-clamp-1 font-medium hover:underline">{it.name}</Link> : <span className="line-clamp-1 font-medium">{it.name}</span>}
+                      {it.product ? <Link href={`/admin/products/${it.productId}`} className="line-clamp-2 font-medium hover:underline">{it.name}</Link> : <span className="line-clamp-2 font-medium">{it.name}</span>}
                       <p className="text-xs text-muted-foreground">SKU {it.sku}{it.product ? ` · stock actuel ${it.product.stock}` : ""}</p>
                     </div>
-                    <span className="text-sm text-muted-foreground tabular-nums">{formatPrice(it.unitPrice)} × {it.quantity}</span>
-                    <span className="w-24 text-end font-semibold tabular-nums">{formatPrice(it.lineTotal)}</span>
+                    <div className="flex w-full items-center justify-between gap-4 whitespace-nowrap ps-18 sm:w-auto sm:ps-0">
+                      <span className="price text-sm text-muted-foreground">{formatPrice(it.unitPrice)} × {it.quantity}</span>
+                      <span className="price min-w-20 text-end font-semibold">{formatPrice(it.lineTotal)}</span>
+                    </div>
                   </li>
                 ))}
               </ul>

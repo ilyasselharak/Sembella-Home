@@ -123,7 +123,7 @@ export function FilterColumn({ facets, hideBrands, hideSale }: { facets: Facets;
   return (
     <aside className="hidden lg:block" aria-label={t.listing.filters}>
       <div className="sticky top-24 max-h-[calc(100dvh-7rem)] space-y-6 overflow-y-auto pb-4 pe-2 xl:top-36 xl:max-h-[calc(100dvh-10rem)]">
-        <section><h2 className="mb-3 text-lg font-semibold">{t.listing.budget}</h2><PriceFilter key={`${sp.get("min")}-${sp.get("max")}`} facets={facets} state={state} /></section>
+        {facets.maxPrice > 0 ? <section><h2 className="mb-3 text-lg font-semibold">{t.listing.budget}</h2><PriceFilter key={`${sp.get("min")}-${sp.get("max")}`} facets={facets} state={state} /></section> : null}
         <section><h2 className="mb-1.5 text-lg font-semibold">{t.listing.availability}</h2><div className="-mx-2">{check("stock", t.listing.inStockOnly)}{hideSale ? null : check("promo", t.listing.onSale)}</div></section>
         {!hideBrands && facets.brands.length > 1 ? <section><h2 className="mb-1.5 text-lg font-semibold">{t.listing.brands}</h2><BrandFilter facets={facets} state={state} className="-mx-2" /></section> : null}
       </div>
@@ -189,12 +189,12 @@ export function FilterBar({ total, facets, hideBrands, hideSale }: { total: numb
             </SheetFooter>
           </SheetContent>
         </Sheet>
-        <p className="price flex items-center gap-2 whitespace-nowrap text-[15px] text-muted-foreground max-lg:ms-auto max-sm:sr-only lg:text-lg lg:font-medium lg:text-foreground" aria-live="polite">
+        <p className="price flex items-center gap-2 whitespace-nowrap text-[15px] text-muted-foreground max-lg:sr-only lg:text-lg lg:font-medium lg:text-foreground" aria-live="polite">
           {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
           {plural(locale, total, t.listing.resultCount)}
         </p>
         <Select value={sp.get("tri") ?? "pertinence"} onValueChange={(v) => update({ tri: v === "pertinence" ? null : v })} dir={locale === "ar" ? "rtl" : "ltr"}>
-          <SelectTrigger className="h-11! w-auto min-w-36 rounded-full border-0 bg-pale px-4 text-[15px] font-medium shadow-none hover:bg-secondary max-sm:ms-auto sm:min-w-44 lg:ms-auto" aria-label={t.listing.sortBy}><SelectValue /></SelectTrigger>
+          <SelectTrigger className="h-11! w-auto min-w-36 rounded-full border-0 bg-pale px-4 text-[15px] font-medium shadow-none hover:bg-secondary ms-auto lg:min-w-44" aria-label={t.listing.sortBy}><SelectValue /></SelectTrigger>
           <SelectContent align="end" position="popper">{SORTS.map((v) => <SelectItem key={v} value={v} className="min-h-10">{t.listing.sort[v]}</SelectItem>)}</SelectContent>
         </Select>
       </div>

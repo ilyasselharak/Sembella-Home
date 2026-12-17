@@ -30,7 +30,7 @@ export default async function InventoryPage({ searchParams }: PageProps<"/[lang]
           <Link key={t.l} href={`/admin/inventory${t.k ? `?filter=${t.k}` : ""}`} className={cn("rounded-full border px-3.5 py-1.5 text-sm font-medium", filter === t.k ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted")}>{t.l}</Link>
         ))}
       </div>
-      <div className="grid gap-6 xl:grid-cols-[1fr_400px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
         <div>
           <Card className="py-0">
             <Table>
@@ -38,10 +38,10 @@ export default async function InventoryPage({ searchParams }: PageProps<"/[lang]
               <TableBody>
                 {data.items.map((p) => (
                   <TableRow key={p.id}>
-                    <TableCell className="ps-5">
+                    <TableCell className="whitespace-normal ps-5">
                       <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3">
                         <span className="relative size-10 shrink-0 overflow-hidden rounded-md border bg-white"><StoreImage imageKey={p.images[0]?.key} alt="" fill sizes="40px" className="object-contain p-0.5" /></span>
-                        <span className="min-w-0"><span className="line-clamp-1 font-medium hover:underline">{p.name}</span><span className="text-xs text-muted-foreground">{p.sku}</span></span>
+                        <span className="min-w-36"><span className="line-clamp-2 font-medium hover:underline sm:line-clamp-1">{p.name}</span><span className="text-xs text-muted-foreground">{p.sku}</span></span>
                       </Link>
                     </TableCell>
                     <TableCell><span className={cn("rounded-md px-2 py-0.5 font-semibold tabular-nums", p.stock <= 0 ? "bg-red-100 text-red-900 dark:bg-red-500/15 dark:text-red-300" : p.stock <= p.lowStockThreshold ? "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300" : "")}>{p.stock}</span></TableCell>

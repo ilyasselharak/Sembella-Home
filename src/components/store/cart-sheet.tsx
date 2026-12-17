@@ -32,12 +32,12 @@ export function CartButton() {
 export function QuantityStepper({ value, max, onChange, size = "md" }: { value: number; max: number; onChange: (v: number) => void; size?: "sm" | "md" }) {
   const { t } = useI18n();
   return (
-    <div className={cn("inline-flex items-center rounded-md bg-pale", size === "sm" ? "h-9" : "h-12")}>
-      <button type="button" className="flex h-full w-10 items-center justify-center rounded-s-xl hover:bg-secondary disabled:opacity-40" onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label={t.product.decrease}>
+    <div className={cn("inline-flex items-center rounded-full bg-pale", size === "sm" ? "h-9" : "h-12")}>
+      <button type="button" className="flex h-full w-10 items-center justify-center rounded-full hover:bg-secondary disabled:opacity-40" onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label={t.product.decrease}>
         <Minus className="size-3.5" />
       </button>
-      <span className="w-7 text-center text-sm font-semibold tabular-nums" aria-live="polite" aria-label={t.product.quantity}>{value}</span>
-      <button type="button" className="flex h-full w-10 items-center justify-center rounded-e-xl hover:bg-secondary disabled:opacity-40" onClick={() => onChange(value + 1)} disabled={value >= Math.min(max, 10)} aria-label={t.product.increase}>
+      <span className="w-7 text-center text-sm font-semibold price whitespace-nowrap" aria-live="polite" aria-label={t.product.quantity}>{value}</span>
+      <button type="button" className="flex h-full w-10 items-center justify-center rounded-full hover:bg-secondary disabled:opacity-40" onClick={() => onChange(value + 1)} disabled={value >= Math.min(max, 10)} aria-label={t.product.increase}>
         <Plus className="size-3.5" />
       </button>
     </div>
@@ -121,7 +121,7 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
                     </div>
                     <div className="mt-auto flex items-center justify-between">
                       <QuantityStepper size="sm" value={l.quantity} max={l.maxQuantity} onChange={(v) => setQuantity(l.productId, v)} />
-                      <span className="whitespace-nowrap font-semibold tabular-nums">{price(l.price * l.quantity)}</span>
+                      <span className="font-semibold price whitespace-nowrap">{price(l.price * l.quantity)}</span>
                     </div>
                   </div>
                 </li>
@@ -131,7 +131,7 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
               <dl className="space-y-1.5 text-sm">
                 <div className="flex items-center justify-between">
                   <dt>{t.cart.subtotal}</dt>
-                  <dd className="font-heading text-lg font-bold tabular-nums">{price(subtotal)}</dd>
+                  <dd className="font-heading text-lg font-bold price whitespace-nowrap">{price(subtotal)}</dd>
                 </div>
                 <div className="flex items-center justify-between text-muted-foreground">
                   <dt>{t.cart.shipping}</dt>

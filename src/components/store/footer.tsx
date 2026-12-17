@@ -67,10 +67,10 @@ export async function Footer() {
           </ul>
         </Column>
       </div>
-      <div className="container-page flex flex-col justify-between gap-2 border-t border-foreground/15 py-5 text-sm sm:flex-row sm:items-center">
+      <div className="container-page"><div className="flex flex-col justify-between gap-2 border-t border-foreground/15 py-5 text-sm sm:flex-row sm:items-center">
         <p>© {new Date().getFullYear()} {settings.storeName}. {t.footer.pricesNote}</p>
         <LanguageSwitch withIcon={false} className="w-fit py-1 underline-offset-4 hover:underline" />
-      </div>
+      </div></div>
     </footer>
   );
 }

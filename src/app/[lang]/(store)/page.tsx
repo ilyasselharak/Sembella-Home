@@ -71,7 +71,7 @@ function BannerHero({ banner, ar, h1, fallbackCta }: { banner: Storefront["banne
   const subtitle = (ar && banner.subtitleAr) || banner.subtitle;
   return (
     <section className="bg-lilas">
-      <div className="container-page grid items-center gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12 lg:py-12">
+      <div className="container-page grid grid-cols-[minmax(0,1fr)] items-center gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12 lg:py-12">
         <div>
           <h1 className="text-[15px] font-medium sm:text-lg">{h1}</h1>
           <p className="display mt-3 text-[clamp(2.1rem,5vw,4rem)]">{title}</p>

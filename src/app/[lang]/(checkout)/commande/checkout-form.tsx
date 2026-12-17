@@ -128,7 +128,7 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
   const submitLabel = pending ? t.checkout.placing : t.checkout.place;
 
   return (
-    <form id="checkout-form" onSubmit={form.handleSubmit(onSubmit, () => toast.error(t.checkout.errors.fix))} noValidate className="grid gap-6 pb-28 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10 lg:pb-0">
+    <form id="checkout-form" onSubmit={form.handleSubmit(onSubmit, () => toast.error(t.checkout.errors.fix))} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-28 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10 lg:pb-0">
       <div className="space-y-10">
         <section className="space-y-5 border-t-2 border-ink pt-5" aria-labelledby="sec-contact">
           <h2 id="sec-contact" className="text-xl font-semibold tracking-[-0.02em]">{t.checkout.contact}</h2>
@@ -256,9 +256,9 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-xs text-muted-foreground">{quote?.shippingFee !== null && quote ? t.checkout.total : t.cart.subtotal}</p>
-            <p className="font-heading text-lg font-bold tabular-nums">{quote ? price(quote.total) : "…"}</p>
+            <p className="font-heading text-lg font-bold price whitespace-nowrap">{quote ? price(quote.total) : "…"}</p>
           </div>
-          <Button type="submit" disabled={pending || blocked || !quote?.lines.length} className="h-12 shrink-0 rounded-full px-6 text-base">
+          <Button type="submit" disabled={pending || blocked || !quote?.lines.length} className="h-12 shrink-0 rounded-full px-6 text-base max-[359px]:px-4 max-[359px]:text-[15px]">
             {pending ? <Loader2 className="animate-spin" /> : null} {submitLabel}
           </Button>
         </div>

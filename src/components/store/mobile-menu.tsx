@@ -35,7 +35,7 @@ export function MobileMenu({ categories, phone }: { categories: MenuCategory[]; 
       <SheetContent side={locale === "ar" ? "right" : "left"} className="flex w-[88%] max-w-sm flex-col gap-0 p-0">
         <SheetHeader className="p-4">
           <SheetTitle asChild>
-            <div onClick={close}><Logo /></div>
+            <div onClick={close}><Logo compact className="max-[359px]:[&>span]:text-[19px]" /></div>
           </SheetTitle>
           <SheetDescription className="sr-only">{t.header.mainMenu}</SheetDescription>
         </SheetHeader>

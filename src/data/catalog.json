@@ -6067,7 +6067,8 @@
      "altAr": "سخان الماء بالغاز دايكو CEG-652EK بسعة 6 لتر مع شاشة LED"
     }
    ],
-   "category": "chauffe-eau"
+   "category": "chauffe-eau",
+   "nameAr": "سخان ماء بالغاز أوتوماتيكي دايكو 6 لتر CEG-652EK"
   },
   {
    "sourceId": "k970vb3jj2ff56z2ae9s0xem198cx5v2",
@@ -7260,7 +7261,8 @@
      "altAr": "سخان دايكو فضي 35 لترا، صورة جانبية"
     }
    ],
-   "category": "chauffe-eau"
+   "category": "chauffe-eau",
+   "nameAr": "سخان ماء كهربائي دايكو 35 لتر 1500 واط CAE-372SDK Silver Edition"
   },
   {
    "sourceId": "k972bf4nfk7sr9j488sh9p03058jb2gb",
@@ -8466,7 +8468,8 @@
      "altAr": "سخان دايكو فولكانو CEG-664K، الواجهة وأزرار التحكم"
     }
    ],
-   "category": "chauffe-eau"
+   "category": "chauffe-eau",
+   "nameAr": "سخان ماء بالغاز أوتوماتيكي دايكو 6 لتر CEG-664K Volcano"
   },
   {
    "sourceId": "k974wdy7p581w3rrbatkrkwysd8jqyee",

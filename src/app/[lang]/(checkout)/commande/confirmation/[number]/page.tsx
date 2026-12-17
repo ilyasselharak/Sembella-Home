@@ -56,13 +56,13 @@ export default async function ConfirmationPage({ params }: PageProps<"/[lang]/co
                     <StoreImage imageKey={it.imageKey} alt={it.name} fill sizes="48px" className="object-contain p-0.5" />
                   </span>
                   <span className="flex-1 text-sm">{it.name} <span className="text-muted-foreground">× {it.quantity}</span></span>
-                  <span className="text-sm font-semibold tabular-nums">{price(it.lineTotal)}</span>
+                  <span className="text-sm font-semibold price whitespace-nowrap">{price(it.lineTotal)}</span>
                 </li>
               ))}
             </ul>
             <dl className="space-y-1.5 border-t pt-3 text-sm">
               <div className="flex justify-between"><dt>{t.cart.shipping}</dt><dd>{order.shippingFee ? price(order.shippingFee) : t.cart.free}</dd></div>
-              <div className="flex justify-between text-base font-bold"><dt>{t.checkout.totalToPay}</dt><dd className="tabular-nums">{price(order.total)}</dd></div>
+              <div className="flex justify-between text-base font-bold"><dt>{t.checkout.totalToPay}</dt><dd className="price whitespace-nowrap">{price(order.total)}</dd></div>
             </dl>
             <div className="border-t pt-3 text-sm">
               <p className="font-semibold">{t.checkout.deliveryTo}</p>

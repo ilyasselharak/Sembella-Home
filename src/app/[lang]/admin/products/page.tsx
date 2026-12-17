@@ -68,13 +68,13 @@ export default async function ProductsPage({ searchParams }: PageProps<"/[lang]/
           <TableBody>
             {data.items.map((p) => (
               <TableRow key={p.id}>
-                <TableCell className="ps-5">
+                <TableCell className="whitespace-normal ps-5">
                   <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3">
                     <span className="relative size-11 shrink-0 overflow-hidden rounded-lg border bg-white">
                       <StoreImage imageKey={p.images[0]?.key} alt="" fill sizes="44px" className="object-contain p-0.5" />
                     </span>
-                    <span className="min-w-0">
-                      <span className="line-clamp-1 font-medium hover:underline">{p.name}</span>
+                    <span className="min-w-40">
+                      <span className="line-clamp-2 font-medium hover:underline sm:line-clamp-1">{p.name}</span>
                       <span className="text-xs text-muted-foreground">{p.sku}{p.brand ? ` · ${p.brand.name}` : ""}{p.isFeatured ? " · ★" : ""}</span>
                     </span>
                   </Link>

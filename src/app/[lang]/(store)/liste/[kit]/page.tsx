@@ -44,7 +44,7 @@ export default async function KitPage({ params }: PageProps<"/[lang]/liste/[kit]
       <div className="bg-lilas pb-10 pt-5 sm:pb-16">
         <div className="container-page">
           <Breadcrumbs items={[{ name: t.list.title, path: "/liste" }, { name: text.name, path: `/liste/${kit}` }]} />
-          <div className="mt-5 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-16">
+          <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-16">
             <div className="lg:sticky lg:top-32 lg:pt-8">
               <h1 className="display text-[2.4rem] sm:text-[3.6rem]">{text.title}</h1>
               <p className="price mt-4 text-lg font-semibold">{fmt(t.list.kitSummary, { count: plural(locale, lines.length, t.list.appliances), total: formatPrice(total, locale) })}</p>

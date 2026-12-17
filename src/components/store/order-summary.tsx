@@ -25,18 +25,18 @@ export function OrderSummary({ quote, loading }: { quote?: CartQuote; loading?: 
           <li key={l.productId} className="flex items-center gap-3 py-3">
             <span className="relative size-16 shrink-0 overflow-hidden rounded-md bg-white">
               <StoreImage imageKey={l.imageKey} alt={l.name} fill sizes="64px" className="object-contain p-1" />
-              <span className="absolute end-0 top-0 flex size-5 items-center justify-center rounded-es-lg bg-primary text-[11px] font-bold text-primary-foreground tabular-nums">{l.quantity}</span>
+              <span className="absolute end-0 top-0 flex size-5 items-center justify-center rounded-es-lg bg-primary text-[11px] font-bold text-primary-foreground price whitespace-nowrap">{l.quantity}</span>
             </span>
             <span className="line-clamp-2 flex-1 text-sm">{l.name}</span>
-            <span className="text-sm font-semibold tabular-nums">{price(l.lineTotal)}</span>
+            <span className="text-sm font-semibold price whitespace-nowrap">{price(l.lineTotal)}</span>
           </li>
         ))}
       </ul>
       <dl className="mt-3 space-y-2 border-t pt-4 text-sm">
-        <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t.cart.subtotal}</dt><dd className="tabular-nums">{price(quote.subtotal)}</dd></div>
+        <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t.cart.subtotal}</dt><dd className="price whitespace-nowrap">{price(quote.subtotal)}</dd></div>
         <div className="flex justify-between gap-4">
           <dt className="text-muted-foreground">{t.cart.shipping}</dt>
-          <dd className="text-end tabular-nums">
+          <dd className="text-end price whitespace-nowrap">
             {quote.shippingFee === null ? (
               <span className="text-muted-foreground">{d.cityChosen && !d.deliverable ? "—" : t.cart.shippingAtCheckout}</span>
             ) : quote.shippingFee === 0 ? (
@@ -48,7 +48,7 @@ export function OrderSummary({ quote, loading }: { quote?: CartQuote; loading?: 
         </div>
         <div className="flex items-baseline justify-between gap-4 border-t pt-3">
           <dt className="font-semibold">{d.cod && quote.shippingFee !== null ? t.checkout.totalToPay : t.checkout.total}</dt>
-          <dd className="font-heading text-xl font-bold tabular-nums">{price(quote.total)}</dd>
+          <dd className="font-heading text-xl font-bold price whitespace-nowrap">{price(quote.total)}</dd>
         </div>
       </dl>
     </div>

@@ -28,7 +28,7 @@ export function BottomNav() {
   const inList = mounted ? listed : 0;
   const count = mounted ? cartCount(lines) : 0;
 
-  const item = "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium";
+  const item = "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap text-xs font-medium max-[359px]:text-[10.5px] max-[359px]:tracking-tight";
   const tone = (active: boolean) => (active ? "text-foreground" : "text-muted-foreground");
 
   return (

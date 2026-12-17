@@ -14,7 +14,7 @@ export async function Breadcrumbs({ items }: { items: { name: string; path: stri
   return (
     <>
       {seo.sdBreadcrumbs ? <JsonLd data={breadcrumbJsonLd(all.map((it) => ({ ...it, path: localizePath(locale, it.path) })), seo)} /> : null}
-      <nav aria-label={locale === "ar" ? "مسار التنقل" : "Fil d'Ariane"} className="overflow-x-auto scrollbar-none">
+      <nav aria-label={locale === "ar" ? "مسار التنقل" : "Fil d'Ariane"} className="-my-1 overflow-x-auto py-1 scrollbar-none">
         <ol className="flex items-center gap-1.5 whitespace-nowrap text-sm">
           {all.map((it, i) => (
             <li key={it.path} className="flex items-center gap-1.5">
@@ -22,7 +22,7 @@ export async function Breadcrumbs({ items }: { items: { name: string; path: stri
               {i === all.length - 1 ? (
                 <span aria-current="page" className="max-w-[60vw] truncate opacity-70">{it.name}</span>
               ) : (
-                <Link href={it.path} className="underline-offset-4 hover:underline">{it.name}</Link>
+                <Link href={it.path} className="-my-1.5 inline-block py-2.5 underline-offset-4 hover:underline">{it.name}</Link>
               )}
             </li>
           ))}

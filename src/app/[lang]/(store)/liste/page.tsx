@@ -48,7 +48,7 @@ export default async function ListPage({ searchParams }: { searchParams: Search 
           <Breadcrumbs items={[{ name: t.list.title, path: "/liste" }]} />
           <div className="mt-5">
             {shared ? (
-              <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-16">
+              <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-16">
                 <div className="lg:pt-8">
                   <h1 className="display text-[2.4rem] sm:text-[3.6rem]">{t.list.receivedTitle}</h1>
                   <p className="mt-4 max-w-lg text-lg leading-8">{t.list.receivedText}</p>

@@ -61,7 +61,7 @@ export function ProductForm({ productId, initial, categories, brands }: { produc
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit, () => toast.error("Veuillez corriger les champs en rouge."))} className="pb-24">
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <Card>
             <CardHeader><CardTitle>Informations générales</CardTitle></CardHeader>
@@ -100,7 +100,7 @@ export function ProductForm({ productId, initial, categories, brands }: { produc
           </Card>
 
           <Card>
-            <CardHeader><CardTitle>Images</CardTitle><CardDescription>Stockées sur Cloudflare R2 et servies en AVIF/WebP optimisé.</CardDescription></CardHeader>
+            <CardHeader><CardTitle>Images</CardTitle><CardDescription>Envoyées sur Cloudinary et servies en AVIF ou WebP.</CardDescription></CardHeader>
             <CardContent>
               <Controller control={control} name="images" render={({ field }) => <ImageManager value={field.value} onChange={field.onChange} onUploadingChange={setUploading} />} />
             </CardContent>

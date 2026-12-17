@@ -129,9 +129,9 @@ export function ListSheet({ title, lines, waiting = [], budget, people, edit, ch
             type="button"
             disabled={!lines.length}
             onClick={() => addAll(lines.map(({ item }) => ({ productId: item.id, slug: item.slug, name: localName(locale, item), price: item.price, imageKey: item.image, maxQuantity: item.stock })))}
-            className="inline-flex h-13 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-3 text-[15px] sm:px-6 sm:text-base font-semibold text-primary-foreground hover:bg-brand-strong disabled:opacity-40"
+            className="inline-flex h-13 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-3 text-[15px] max-[359px]:px-1.5 max-[359px]:text-sm sm:px-6 sm:text-base font-semibold text-primary-foreground hover:bg-brand-strong disabled:opacity-40"
           >
-            <ShoppingBag className="size-5" aria-hidden /> {t.list.allToCart}
+            <ShoppingBag className="size-5 shrink-0 max-[359px]:hidden" aria-hidden /> {t.list.allToCart}
           </button>
           <button type="button" disabled={!lines.length} onClick={send} aria-label={t.list.sendWhatsapp} title={t.list.sendWhatsapp} className="inline-flex size-13 shrink-0 items-center justify-center rounded-full bg-success-strong text-white disabled:opacity-40"><WhatsAppIcon className="size-5.5" /></button>
           <button type="button" disabled={!lines.length} onClick={copy} aria-label={t.list.copyLink} title={t.list.copyLink} className="inline-flex size-13 shrink-0 items-center justify-center rounded-full border-2 border-input hover:border-ink disabled:opacity-40"><Link2 className="size-5.5" aria-hidden /></button>
