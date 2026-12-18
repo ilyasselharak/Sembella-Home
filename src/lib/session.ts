@@ -1,17 +1,24 @@
 import "server-only";
 import { cache } from "react";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { api } from "@convex/_generated/api";
 import { fetchAuthQuery } from "@/lib/convex";
+import { logger } from "@/lib/logger";
 
 export type AppRole = "CUSTOMER" | "STAFF" | "ADMIN";
 export type SessionUser = { id: string; name: string; email: string; role: AppRole; phone: string | null };
 
-/** Memoised per request so layouts and pages share one lookup. Reads the role from Convex every time. */
+/**
+ * Memoised per request so layouts and pages share one lookup. Reads the role from Convex every time.
+ * Signed out, or auth not configured / unreachable → null (treated as a visitor, never as staff).
+ */
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   try {
     return await fetchAuthQuery(api.users.me, {});
-  } catch {
+  } catch (err) {
+    // Next's own signals (request-time rendering, redirects) must reach Next, not be read as "signed out".
+    unstable_rethrow(err);
+    logger.error("Session lookup failed, continuing as a visitor", { err });
     return null;
   }
 });

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { CheckoutForm } from "./checkout-form";
 import { getDictionary } from "@/i18n/server";
 import { localizedMetadata } from "@/lib/seo-server";
@@ -11,6 +12,8 @@ export async function generateMetadata() {
 }
 
 export default async function CheckoutPage() {
+  // Per request (session, live delivery rules): nothing here runs at build time.
+  await connection();
   const [user, config, settings, t] = await Promise.all([getCurrentUser(), getDeliveryConfig(), getSettings(), getDictionary()]);
   return (
     <div className="container-page py-6 sm:py-10">

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Link } from "@/i18n/client";
 import { Package } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +18,8 @@ export async function generateMetadata() {
 }
 
 export default async function AccountPage() {
+  // Per request: reads the signed-in user.
+  await connection();
   const user = await requireUser("/compte");
   const [orders, locale] = await Promise.all([getMyOrders(), getLocale()]);
   const t = await getDictionary(locale);

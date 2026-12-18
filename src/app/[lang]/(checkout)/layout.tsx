@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Lock, Phone } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { LanguageSwitch } from "@/components/store/language-switch";
@@ -7,6 +8,8 @@ import { getSettings } from "@/server/queries/settings";
 
 /** Distraction-free checkout layout (no menus) to maximise conversion. */
 export default async function CheckoutLayout({ children }: LayoutProps<"/[lang]">) {
+  // Per request: checkout reads the visitor's session and cookies, never prerendered at build time.
+  await connection();
   const [settings, t] = await Promise.all([getSettings(), getDictionary()]);
   return (
     <>

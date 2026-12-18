@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/shell";
 import { requireStaffPage } from "@/lib/session";
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminLayout({ children }: LayoutProps<"/[lang]/admin">) {
+  // Per request: every admin page reads the session (Convex re-checks the role).
+  await connection();
   const user = await requireStaffPage();
   const pendingOrders = await countPendingOrders();
   return (

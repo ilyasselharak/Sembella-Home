@@ -1,7 +1,10 @@
+import { connection } from "next/server";
 import { Logo } from "@/components/shared/logo";
 import { getDictionary } from "@/i18n/server";
 
 export default async function AuthLayout({ children }: LayoutProps<"/[lang]">) {
+  // Per request: sign-in pages depend on the visitor's session, never prerendered.
+  await connection();
   const t = await getDictionary();
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Link } from "@/i18n/client";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -19,6 +20,8 @@ export async function generateMetadata() {
 }
 
 export default async function ConfirmationPage({ params }: PageProps<"/[lang]/commande/confirmation/[number]">) {
+  // Per request: reads the buyer's cookie and session.
+  await connection();
   const { number } = await params;
   if (!/^SH\d{6}-[A-Z0-9]{4}$/.test(number)) notFound();
   const jar = await cookies();
