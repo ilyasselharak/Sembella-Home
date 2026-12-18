@@ -122,7 +122,7 @@ Upload flow: the browser asks `/api/admin/uploads` for a signature (staff only),
 Vercel (or any Node.js 20.9+ host that supports Next.js 16).
 
 1. In the Convex dashboard, create a **production deploy key** and add it to Vercel as `CONVEX_DEPLOY_KEY`.
-2. Set the Vercel build command to `npx convex deploy --cmd 'npm run build'`: it deploys the Convex functions and sets `NEXT_PUBLIC_CONVEX_URL` for the build. Also set `NEXT_PUBLIC_CONVEX_SITE_URL`, `NEXT_PUBLIC_SITE_URL` and the Cloudinary variables in Vercel.
+2. Set the Vercel build command to `npx convex deploy --cmd 'npm run build'` (`vercel.json` must not set `buildCommand`, or it overrides this and the Convex functions are never deployed): it deploys the Convex functions and sets `NEXT_PUBLIC_CONVEX_URL` for the build. Also set `NEXT_PUBLIC_CONVEX_SITE_URL`, `NEXT_PUBLIC_SITE_URL` and the Cloudinary variables in Vercel.
 3. On the production Convex deployment set `BETTER_AUTH_SECRET` (new value), `SITE_URL` (public URL), the Cloudinary and Electro Darna variables (`npx convex env set NAME value --prod`).
 4. Import once: `npx convex run catalogImport:run --prod`, then create your account on the site and run `npx convex run seed:promote '{"email":"…","role":"ADMIN"}' --prod`.
 5. **Cloudflare DNS/CDN (optional):** proxy `your domain` through Cloudflare (orange cloud), use SSL mode *Full (strict)*, and leave HTML uncached at the edge unless you add cache rules. Static assets under `/_next/static` are immutable.
