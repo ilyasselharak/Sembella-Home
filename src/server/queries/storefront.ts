@@ -7,7 +7,7 @@ import { publicQuery } from "@/lib/convex";
 import { needOf, type ListItem } from "@/lib/list";
 import { logger } from "@/lib/logger";
 import { TAGS } from "@/server/cache";
-import { getNavCategories, listProducts, type ProductCardData } from "@/server/queries/catalog";
+import { listProductsCached, navCategoriesCached, type ProductCardData } from "@/server/queries/catalog";
 
 const CACHE = { tags: [TAGS.catalog], revalidate: 600 };
 const V = "v1";
@@ -72,11 +72,11 @@ export const getCategoryCovers = buildSafe(
   "getCategoryCovers",
   unstable_cache(
     async (): Promise<Record<string, { key: string; alt: string | null } | null>> => {
-      const cats = await getNavCategories();
+      const cats = await navCategoriesCached();
       const entries = await Promise.all(
         cats.map(async (c) => {
           if (c.imageKey) return [c.id, { key: c.imageKey, alt: c.imageAlt }] as const;
-          const r = await listProducts({ categoryId: c.id, includeChildCategories: c.children.map((ch) => ch.id), inStock: true, sort: "meilleures-ventes" });
+          const r = await listProductsCached({ categoryId: c.id, includeChildCategories: c.children.map((ch) => ch.id), inStock: true, sort: "meilleures-ventes" });
           const img = r.items.find((p) => p.images.length)?.images[0];
           return [c.id, img ? { key: img.key, alt: null } : null] as const;
         }),
@@ -118,7 +118,7 @@ export const getBrandRanking = buildSafe(
   "getBrandRanking",
   unstable_cache(
     async () => {
-      const r = await listProducts({});
+      const r = await listProductsCached({});
       return r.facets.brands.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "fr"));
     },
     ["brand-ranking", V],

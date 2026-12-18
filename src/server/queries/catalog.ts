@@ -16,7 +16,9 @@ const V = "v3";
 
 export type ProductCardData = FunctionReturnType<typeof api.catalog.homeCollections>["featured"][number];
 
-export const getNavCategories = buildSafe("getNavCategories", unstable_cache(() => publicQuery(api.catalog.navCategories, {}), ["nav-categories", V], CACHE));
+/** Cached read without the build guard: for use inside another `unstable_cache` (where `connection()` is not allowed). */
+export const navCategoriesCached = unstable_cache(() => publicQuery(api.catalog.navCategories, {}), ["nav-categories", V], CACHE);
+export const getNavCategories = buildSafe("getNavCategories", navCategoriesCached);
 export type NavCategory = Awaited<ReturnType<typeof getNavCategories>>[number];
 
 export const getActiveBrands = buildSafe("getActiveBrands", unstable_cache(() => publicQuery(api.catalog.activeBrands, {}), ["active-brands", V], CACHE));
@@ -57,7 +59,9 @@ function clean<T extends object>(o: T): T {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
 }
 
-export const listProducts = buildSafe("listProducts", unstable_cache((params: ListingParams) => publicQuery(api.catalog.listProducts, clean(params)), ["list-products", V], CACHE));
+/** Cached read without the build guard: for use inside another `unstable_cache`. */
+export const listProductsCached = unstable_cache((params: ListingParams) => publicQuery(api.catalog.listProducts, clean(params)), ["list-products", V], CACHE);
+export const listProducts = buildSafe("listProducts", listProductsCached);
 export type ListingResult = Awaited<ReturnType<typeof listProducts>>;
 
 export const searchSuggestions = buildSafe("searchSuggestions", unstable_cache((q: string) => publicQuery(api.catalog.searchSuggestions, { q }), ["search-suggestions", V], { ...CACHE, revalidate: 300 }));
